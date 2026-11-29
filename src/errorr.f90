@@ -8807,7 +8807,7 @@ contains
  1500 continue
    do ig=1,ngn
       do ig2=1,ngn
-          cova(ig,ig2)=cova(ig,ig2)+crr(ig,ig2,ix,ixp)
+          cova(ig2,ig)=cova(ig2,ig)+crr(ig,ig2,ix,ixp)
       enddo
    enddo
 
