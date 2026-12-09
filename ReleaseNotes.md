@@ -1,14 +1,19 @@
 # Release Notes&mdash;NJOY2016
 Given here are some release notes for NJOY2016. Each release is made through a formal [Pull Request](https://github.com/njoy/NJOY2016/pulls) made on GitHub. There are links in this document that point to each of those Pull Requests, where you can see in great details the changes that were made. Often the Pull Requests are made in response to an [issue](https://github.com/njoy/NJOY2016/issues). In such cases, links to those issues are also given.
 
+
 ## [NJOY2016.81](https://github.com/njoy/NJOY2016/pull/xxx)
 This update fixes the following issues:
   - RECONR now properly adds all user defined energy points and the second point in the discontinuity at the end of the resonance range. Test 89 was added to verify the user defined energy points.
+  - The flag to request Blatt-Biedenharn angular distribution calculations for MLBW has been removed, as the conversion from MLBW to RML was not done correctly. The BB capability for MLBW is not supported.
+  - RECONR will now print a message to the user no File 4 is produced because the angular distribution is isotropic.
+  - Small fixes:  to the indices in the R-Matrix background array initialization, to print the converted resonance parameters when requested, and to correctly handle resonances in the second fission channel.
+
 
 ## [NJOY2016.80](https://github.com/njoy/NJOY2016/pull/418)
 This update fixes the following issues:
-  - The ismooth option in ACER assumes that the first outgoing energy in a distribution is always 0, which can lead to outgoing energies out of order and other issues. We now ensure ismooth does not perform its smoothing operation when the first ougoing energy value is not zero.
-  - An issue in the Coulomb wave function calculation was corrected (see issue #415), this corrects the known issue of proton emission on Ca40 in ENDF/B-VIII.1. A test using Ca40 has been aded to the test suite.
+  - The ismooth option in ACER assumes that the first outgoing energy in a distribution is always 0, which can lead to outgoing energies out of order and other issues. We now ensure ismooth does not perform its smoothing operation when the first outgoing energy value is not zero.
+  - An issue in the Coulomb wave function calculation was corrected (see issue #415), this corrects the known issue of proton emission on Ca40 in ENDF/B-VIII.1. A test using Ca40 has been added to the test suite.
 
 ## [NJOY2016.79](https://github.com/njoy/NJOY2016/pull/395)
 This update fixes the following issues:
@@ -62,7 +67,7 @@ This update fixes the following issues:
 
 ## [NJOY2016.72](https://github.com/njoy/NJOY2016/pull/308)
 This update fixes the following issues:
-  - Fixed an issue in GROUPR related to an error coming up in production matrix calculations. Depending on when a user asks for a production matrix associated to a reaction, it is possible that the reference frame of the previous reaction is used instead (caused by erronously defining an already declared global variable as local with a "save" attribute). In some circumstances, this causes NJOY2016 to error out (with a message related to unsupported reference frames). No test results had to be updated due to this change.
+  - Fixed an issue in GROUPR related to an error coming up in production matrix calculations. Depending on when a user asks for a production matrix associated to a reaction, it is possible that the reference frame of the previous reaction is used instead (caused by erroneously defining an already declared global variable as local with a "save" attribute). In some circumstances, this causes NJOY2016 to error out (with a message related to unsupported reference frames). No test results had to be updated due to this change.
   - Fixed issues in acer to properly print already existing dosimetry and photoatomic ace files when running a stand-alone acer iopt=7 job.
   - The meaning of legord and ifissp in the ERRORR input file has been repurposed when mfcov=34. The values now represent the L,L1 values of the MF34 sub-subsection to be calculated (instead of the first one). By default, the L=1,L1=1 sub-subsection will be calculated which in almost all cases will correspond to the first sub-subsection in the MF34 data (as a result, the default behaviour of NJOY2016 will not change).
   - Increased allocation of arrays to accommodate ENDF/B-VIII.1 evaluations.
