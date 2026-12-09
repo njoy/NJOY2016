@@ -46,7 +46,7 @@ module reconm
 
    !--option for sammy method
    !integer::isammy=0  ! no sammy calculation
-   integer::isammy=1  ! sammy calculation
+   integer::isammy=1  ! sammy calculation - for RM only
 
 contains
 
@@ -148,7 +148,6 @@ contains
    !--set samrml options
    Want_Partial_Derivs=.false.
    Want_Angular_Dist=.false.
-   Want_SAMRML_BW=.false.
    Want_SAMRML_RM=.false.
 
    !--define local i/o units
@@ -341,9 +340,13 @@ contains
                endif
             endif
             write(nsyso,'(''   samm max legendre order:'',i3)') ncoef-1
-            if (ncoef.gt.1)&
+            if (ncoef.gt.1) then
               write(nsyso,&
                '(''   generating File 4 for resonance angular distributions'')')
+            else
+              write(nsyso,&
+               '(''  Not generating File 4 because NLS < 2 '')')
+            endif
             if (lrp.eq.1) write(nsyso,'(/&
               &'' mat has no unresolved resonance parameters'')')
             ! temporary meaning of lrp------
