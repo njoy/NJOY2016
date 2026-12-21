@@ -5882,8 +5882,10 @@ contains
                next=il+ne+1
                iso=1
 
-               !--store neutron angular distributions
-               if (izai.eq.1) then
+               !--store regular angular distributions (this includes
+               !--mf6 law=2 two-body distributions for incident
+               !--charged particles)
+               if (izai.eq.1.or.law.ne.5) then
                   call acensd(ir,next,scr,nin,ltt3,lttn,&
                     ltt,last,law,ne,ie,il,iso,newfor)
 
