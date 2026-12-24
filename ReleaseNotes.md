@@ -8,6 +8,8 @@ This update fixes the following issues:
   - The flag to request Blatt-Biedenharn angular distribution calculations for MLBW has been removed, as the conversion from MLBW to RML was not done correctly. The BB capability for MLBW is not supported.
   - RECONR will now print a message to the user no File 4 is produced because the angular distribution is isotropic.
   - ACER inadvertently divided the cosine grid by the pdf integral for MF6 LAW=1 LANG=11 or higher, that has been corrected. No ENDF/B-VIII.1 evaluations are impacted by this.
+  - ACER did not properly triage secondary particle distributions for incident charged particle data and interpreted all secondary charged particle data as if it used LAW=5 (which is only used for elastic). This has been corrected. No ENDF/B-VIII.1 evaluations are impacted by this.
+  - ACER now properly distinguishes between MF2 MT153 (internal NJOY probability table section) and MF3 MT153 (n,6n cross section).
   - Small fixes: to the indices in the R-Matrix background array initialization, to print the converted resonance parameters when requested, and to correctly handle resonances in the second fission channel.
 
 ## [NJOY2016.80](https://github.com/njoy/NJOY2016/pull/418)
