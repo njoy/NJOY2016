@@ -1216,6 +1216,7 @@ contains
       if (nsub.gt.1) call error('gridd','not coded for nmt1>1 of mf=34',' ')
       call contio(nendf,0,0,scr,nb,nw)
       mat2=l1h  !MAT1 in the manual
+      if (mat2.eq.matd) mat2=0
       mt2=l2h   !MT1  in the manual
       nl=n1h
       nl1=n2h
@@ -1244,6 +1245,7 @@ contains
    else
       mat1=l1h
       mt1=l2h
+      if (mat1.eq.matd) mat1=0
    endif
    if (mt1.eq.0) call error('gridd','illegal mt1=0.',' ')
    if (iread.gt.0) go to 161
@@ -1780,6 +1782,7 @@ contains
    integer::ifloc,nlt,nk,nlt1,locl,lend,loclp4,loclp6
    integer::l2,m,m2,jgend,ih,ibase,ij,kmtb,isrrr,namx
    integer::mat2,mt2,nlg1,nlg2,ld,ld1,izap,izero,ifoundmf34
+   logical::ldone(nmtmax,nmtmax),lmirror
    real(kr)::eg,xcv,time,de,flux,dne
    character(70)::strng,strng2
    integer,parameter::locm=100
@@ -1793,6 +1796,8 @@ contains
 
    !--initialize
    ifoundmf34=0
+   ldone=.false.
+   lmirror=.false.
    izero=0
    nscr2=13
    if (ngout.lt.0) nscr2=-nscr2
@@ -1927,6 +1932,7 @@ contains
       call contio(nendf,0,0,scr,nb,nw)
       mat2=l1h
       mt2=l2h
+      if (mat2.eq.matd) mat2=0
       nlg1=min(n1h,legord)
       nlg2=min(n2h,legord)
       nl=nlg1*(nlg2+1)/2
@@ -1977,6 +1983,7 @@ contains
       else
          mat1=l1h
          mt1=l2h
+         if (mat1.eq.matd) mat1=0
          nc=n1h
          ni=n2h
       endif
@@ -1993,8 +2000,20 @@ contains
    ! write a null matrix on the output file.
    iok=0
 
-   !--if necessary, redefine mat1 and mt1
   220 continue
+   ! some evaluations store both the mt-mt1 and as mt1-mt cross tems.
+   ! we need to exclude the cross term if we encounter it again
+   if (iok.eq.1.and.mat1.eq.0.and.kmt1.lt.nmts) then
+      if (ldone(kmt1,nmts)) then
+         iok=0
+         if (.not.lmirror) call mess('covcal',&
+           'covariances given for both mt-mt1 and mt1-mt',&
+           'only the first one is used')
+         lmirror=.true.
+      endif
+   endif
+
+   !--if necessary, redefine mat1 and mt1
    if (nas.eq.0) go to 230
    if (mat1.ne.-matb(1).or.mt1.ne.-mtb(1)) go to 230
    if (iok.eq.0) then
@@ -2059,6 +2078,7 @@ contains
    if (li.lt.ni) go to 290
   320 continue
    if (iok.eq.0) go to 600
+   if (mat1.eq.0) ldone(nmts,kmt1)=.true.
    if (mfcov.eq.34) then
       if (.not.(ld.eq.legord.and.ld1.eq.ifissp)) go to 650
       ifoundmf34=1
@@ -2274,7 +2294,7 @@ contains
   482 continue
    m=m+1
    m2=m*2
-   if (eg.ge.scr(loclp4+m2).and.ehr.lt.scr(loclp6+m2)) go to 484
+   if (eg.ge.scr(loclp4+m2).and.eg.lt.scr(loclp6+m2)) go to 484
    if (m.lt.lend) go to 482
    go to 510
   484 continue
@@ -3466,7 +3486,7 @@ contains
          call listio(nendf,0,0,a(l1),nb,nw)
          nch=n2h
          call listio(nendf,0,0,a(l1),nb,nw)
-         nx=n2h
+         nx=l2h
          do while (nb.ne.0)
             l1=l1+nw
             if (l1.gt.nwscr) call error('rpxsam','storage exceeded','in a')
@@ -3487,6 +3507,10 @@ contains
       l3=lptr
       call contio(nendf,0,0,a(l3),nb,nw)
       nx=l1h
+      if (npar.ne.l2h) then
+        call error('rpxsam','number of resonance parameters not equal to correlation matrix order',&
+                   &'check the evaluation')
+      endif
       if (nx.eq.0) nx=2
       nnn=l2h
       nm=n1h
@@ -3541,7 +3565,7 @@ contains
    i2=1
    do i1=1,ngn
       sflx(i1)=0
-      do n1=1,nmtres+2
+      do n1=1,nnn
          sigs(i1,n1)=0
       enddo
       do n1=1,nmt
@@ -8802,7 +8826,7 @@ contains
  1500 continue
    do ig=1,ngn
       do ig2=1,ngn
-          cova(ig,ig2)=cova(ig,ig2)+crr(ig,ig2,ix,ixp)
+          cova(ig2,ig)=cova(ig2,ig)+crr(ig,ig2,ix,ixp)
       enddo
    enddo
 

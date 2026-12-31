@@ -1,0 +1,15 @@
+-- JEFF-4.0 O16: resolved resonance covariances (LRF=7, LCOMP=2)
+moder
+20 -21
+reconr
+-21 -22
+'JEFF-4.0 O16' /
+825 /
+0.01 /
+0 /
+errorr
+-21 -22 0 30 0 /
+825 3 6 1 1 /
+0 0. /
+0 33 1 /
+stop
