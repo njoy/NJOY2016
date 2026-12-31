@@ -155,7 +155,7 @@ contains
    call repoz(nendf)
    call tpidio(nendf,0,0,b,nb,nw)
    call contio(nendf,0,0,b,nb,nw)
-   !-- get library 
+   !-- get library
    nlib = n1h
 
    call contio(nendf,0,0,b,nb,nw)
@@ -168,7 +168,7 @@ contains
    endif
    write(nsyso,'(/'' using endf-'',i1,'' format'')') iverf
 
-   !-- get library release 
+   !-- get library release
    call contio(nendf,0,0,b,nb,nw)
    lrel = l1h
    nver=n2h
@@ -554,7 +554,7 @@ contains
    do while (mfh.ne.0)
       call contio(npend,0,0,scr,nb,nw)
       if (mfh.gt.0) then
-         if (mth.eq.153) then
+         if (mfh.eq.2.and.mth.eq.153) then
             call contio(0,nout,0,scr,nb,nw)
             call tosend(npend,nout,0,scr)
          else
@@ -5291,7 +5291,7 @@ contains
    mfh=2
    do while (mfh.ne.0)
       call contio(nin,0,0,scr,nb,nw)
-      if (mth.eq.153) then
+      if (mfh.eq.2.and.mth.eq.153) then
          write(nsyso,'(/'' found mt=153 with unresolved-range'',&
            &'' probability tables'')')
          iinel=l1h !--new competition flag (can only be -1, 51, 91 or 4)
@@ -5882,8 +5882,10 @@ contains
                next=il+ne+1
                iso=1
 
-               !--store neutron angular distributions
-               if (izai.eq.1) then
+               !--store regular angular distributions (this includes
+               !--mf6 law=2 two-body distributions for incident
+               !--charged particles)
+               if (izai.eq.1.or.law.ne.5) then
                   call acensd(ir,next,scr,nin,ltt3,lttn,&
                     ltt,last,law,ne,ie,il,iso,newfor)
 
@@ -7859,7 +7861,7 @@ contains
                   enddo
                   do imu=1,nmu
                      xss(nexcd+1+imu)=&
-                       sigfig(xss(nexcd+1+imu)/sum,7,0)
+                       sigfig(xss(nexcd+1+imu),7,0)
                      xss(nexcd+1+nmu+imu)=&
                        sigfig(xss(nexcd+1+nmu+imu)/sum,7,0)
                      xss(nexcd+1+2*nmu+imu)=&
@@ -8685,18 +8687,18 @@ contains
                      endif
                      !-- ENDF-8.1 formats primary gamma energy as the outgoing
                      !-- energy at each incident energy. JENDL (and JEFF) format
-                     !-- them as the binding energy. NJOY expects the binding 
+                     !-- them as the binding energy. NJOY expects the binding
                      !-- energy so this logic changes the value if the evaluation
                      !-- is from ENDF-8.1. This will hopefully be resolved before
-                     !-- the next ENDF release. 
-                     if (law.eq.1.and.ep.lt.zero) then 
+                     !-- the next ENDF release.
+                     if (law.eq.1.and.ep.lt.zero) then
                         if (nlib.eq.0.and.nver.eq.8.and.lrel.eq.1) then
                             !-- convert to the (negated) binding energy value
                             ep=ep+ei*awr/(awr+1)
                             call mess('acelpp',&
                                       'Handling MF6 ENDF-8.1 discrete primary gamma ',&
                                       'format by converting to JENDL format')
-                        else 
+                        else
                              call mess('acelpp',&
                                       'Handling MF6 discrete primary gammas by ',&
                                       'assuming the JENDL-5.0 format.')
@@ -8726,11 +8728,11 @@ contains
                      endif
                      !-- ENDF-8.1 formats primary gamma energy as the outgoing
                      !-- energy at each incident energy. JENDL (and JEFF) format
-                     !-- them as the binding energy. NJOY expects the binding 
+                     !-- them as the binding energy. NJOY expects the binding
                      !-- energy so this logic changes the value if the evaluation
                      !-- is from ENDF-8.1. This will hopefully be resolved before
-                     !-- the next ENDF release 
-                     if (law.eq.1.and.ep.lt.zero) then 
+                     !-- the next ENDF release
+                     if (law.eq.1.and.ep.lt.zero) then
                         if (nlib.eq.0.and.nver.eq.8.and.lrel.eq.1) then
                             !-- convert to the (negated) binding energy value
                             ep=ep+ei*awr/(awr+1)
@@ -8917,7 +8919,7 @@ contains
                   !--to account for the incident neutron energy.
                   do m=nd0,1,-1
                      ep=dise(m)
-                     if (law.eq.1.and.ep.lt.zero) then 
+                     if (law.eq.1.and.ep.lt.zero) then
                         !-- if ENDF8.1, don't need to convert to gamma energy
                         !-- from binding energy - just negate
                         if (nlib.eq.0.and.nver.eq.8.and.lrel.eq.1) then
@@ -10478,7 +10480,7 @@ contains
                                  enddo
                                  do imu=1,nmu
                                     xss(nexcd+1+imu)=sigfig(&
-                                      xss(nexcd+1+imu)/sum,7,0)
+                                      xss(nexcd+1+imu),7,0)
                                     xss(nexcd+1+nmu+imu)=sigfig(&
                                       xss(nexcd+1+nmu+imu)/sum,7,0)
                                     xss(nexcd+1+2*nmu+imu)=sigfig(&
