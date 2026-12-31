@@ -17,7 +17,6 @@ module samm
    logical,public::Want_Partial_Derivs
    logical,public::Want_Angular_Dist
    logical,public::Want_SAMRML_RM
-   logical,public::Want_SAMRML_BW
 
    !--Global variables
 
@@ -382,8 +381,8 @@ contains
                nmtres=4
             endif
 
-            !--turn off samrml processing of bw formats if desired
-            if (.not.Want_SAMRML_BW) nmtres=0
+            !-- samrml processing is not supported for bw
+            nmtres=0
 
          else if (mode.eq.3) then  ! scanning RM format
 
@@ -694,7 +693,7 @@ contains
             lspin(i,j,ier)=0
             chspin(i,j,ier)=0
             backgr(i,j,ier)=0
-            backgrdata(i,igroup,ier,:)=0
+            backgrdata(i,j,ier,:)=0
          enddo
       enddo
       pari=1
@@ -886,7 +885,7 @@ contains
             lspin(i,j,ier)=0
             chspin(i,j,ier)=0
             backgr(i,j,ier)=0
-            backgrdata(i,igroup,ier,:)=0
+            backgrdata(i,j,ier,:)=0
          enddo
       enddo
       pari=1
@@ -947,7 +946,11 @@ contains
          emb(2,ier)=awri
          apl=res(jnow+1)
          if (apl.eq.zero) then
-            aptru=z123*(awri*amassn)**(one/three)+zz8
+            if (naps.eq.1) then
+               aptru=ascat
+            else
+               aptru=z123*(awri*amassn)**(one/three)+zz8
+            endif
             apeff=ascat
          else
             apeff=apl
@@ -1023,8 +1026,12 @@ contains
             gamf2=res(jj+5)
             if (gamf.ne.zero) then
                gamma(2,ires,ier)=gamf
-               if (nchan(ig,ier).lt.2) then
-                  nchan(ig,ier)=2
+               if (nchan(ig,ier).ne.2) then
+                  !-- if num channels is already set to 3,
+                  !-- don't overwrite it with 2
+                  if (nchan(ig,ier).ne.3) then
+                      nchan(ig,ier)=2
+                  endif
                   ipp(2,ig,ier)=3
                endif
             endif
@@ -1274,6 +1281,12 @@ contains
 
    !--optional output of converted MF2/MT151
    if (imf2.eq.1) then
+
+      write(nsyse,*)
+      write(nsyse,*) "Converted RRR parameters:"
+      write(nsyse,*)
+
+
       allocate(a(12*nres+100))
       mfh=2
       mth=151
@@ -1283,7 +1296,7 @@ contains
       a(4)=3
       a(5)=ngroupm(ier)
       a(6)=0
-      call contio(0,nsyso,0,a,nb,nw)
+      call contio(0,nsyse,0,a,nb,nw)
       a(1)=0
       a(2)=0
       a(3)=nppm(ier)
@@ -1306,7 +1319,7 @@ contains
          a(j+12)=pb(i,ier)
          j=j+12
       enddo
-      call listio(0,nsyso,0,a,nb,nw)
+      call listio(0,nsyse,0,a,nb,nw)
       ires1=0
       do i=1,ngroupm(ier)
          a(1)=sspin(i,ier)
@@ -1329,7 +1342,7 @@ contains
             a(17+6*(j-1))=rdeff(j,i,ier)
             a(18+6*(j-1))=rdtru(j,i,ier)
          enddo
-         call listio(0,nsyso,0,a,nb,nw)
+         call listio(0,nsyse,0,a,nb,nw)
          a(1)=0
          a(2)=0
          a(3)=0
@@ -1351,10 +1364,10 @@ contains
             enddo
             ll=ll+nx
          enddo
-         call listio(0,nsyso,0,a,nb,nw)
+         call listio(0,nsyse,0,a,nb,nw)
          ll=1+nw
          do while (nb.ne.0)
-            call moreio(0,nsyso,0,a(ll),nb,nw)
+            call moreio(0,nsyse,0,a(ll),nb,nw)
             ll=ll+nw
          enddo
          ires1=nresg(i,ier)
