@@ -424,3 +424,8 @@ Tests 89 was added to test user defined energy grid points.
 
 Tests 90 was added to test the fixes to the SAMMY derivatives and the resolved resonance covariances using LRF=7 LCOMP=2 in ERRORR. The evaluation uses NX=2*NRSA and has an alpha channel for which the penetrability is zero at low energy, both of which caused covariance processing issues.
 
+## Test Problem 91
+
+[[input](https://raw.githubusercontent.com/njoy/NJOY2016/master/tests/91/input)]
+
+Tests 91 was added to test covariances evaluations that use MAT1=MAT instead of MAT1=0 and that specify all cross terms (not only the upper diagonal ones) in ERRORR.

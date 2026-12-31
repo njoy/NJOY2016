@@ -1,0 +1,30 @@
+-- JEFF-3.3 Fe56: covariances with mat1=mat and both upper and
+-- lower cross terms
+moder
+20 -21
+reconr
+-21 -22
+'JEFF-3.3 Fe56' /
+2631 /
+0.01 /
+0 /
+errorr
+-21 -22 0 30 0 /
+2631 3 6 1 1 /
+0 0. /
+0 33 1 /
+-- ENDF/B-VIII.0 H1: covariances with mat1=mat
+moder
+50 -51
+reconr
+-51 -52
+'ENDF/B-VIII.0 H1' /
+125 /
+0.01 /
+0 /
+errorr
+-51 -52 0 60 0 /
+125 3 6 1 1 /
+0 0. /
+0 33 1 /
+stop
