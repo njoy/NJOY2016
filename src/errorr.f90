@@ -2294,7 +2294,7 @@ contains
   482 continue
    m=m+1
    m2=m*2
-   if (eg.ge.scr(loclp4+m2).and.ehr.lt.scr(loclp6+m2)) go to 484
+   if (eg.ge.scr(loclp4+m2).and.eg.lt.scr(loclp6+m2)) go to 484
    if (m.lt.lend) go to 482
    go to 510
   484 continue
