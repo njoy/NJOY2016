@@ -7,8 +7,8 @@ This update fixes the following issues:
   - RECONR now properly adds all user defined energy points and the second point in the discontinuity at the end of the resonance range. Test 89 was added to verify the user defined energy points.
   - The flag to request Blatt-Biedenharn angular distribution calculations for MLBW has been removed, as the conversion from MLBW to RML was not done correctly. The BB capability for MLBW is not supported.
   - RECONR will now print a message to the user no File 4 is produced because the angular distribution is isotropic.
-  - Small fixes:  to the indices in the R-Matrix background array initialization, to print the converted resonance parameters when requested, and to correctly handle resonances in the second fission channel.
-
+  - ACER inadvertently divided the cosine grid by the pdf integral for MF6 LAW=1 LANG=11 or higher, that has been corrected. No ENDF/B-VIII.1 evaluations are impacted by this.
+  - Small fixes: to the indices in the R-Matrix background array initialization, to print the converted resonance parameters when requested, and to correctly handle resonances in the second fission channel.
 
 ## [NJOY2016.80](https://github.com/njoy/NJOY2016/pull/418)
 This update fixes the following issues:

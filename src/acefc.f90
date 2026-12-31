@@ -7859,7 +7859,7 @@ contains
                   enddo
                   do imu=1,nmu
                      xss(nexcd+1+imu)=&
-                       sigfig(xss(nexcd+1+imu)/sum,7,0)
+                       sigfig(xss(nexcd+1+imu),7,0)
                      xss(nexcd+1+nmu+imu)=&
                        sigfig(xss(nexcd+1+nmu+imu)/sum,7,0)
                      xss(nexcd+1+2*nmu+imu)=&
@@ -10478,7 +10478,7 @@ contains
                                  enddo
                                  do imu=1,nmu
                                     xss(nexcd+1+imu)=sigfig(&
-                                      xss(nexcd+1+imu)/sum,7,0)
+                                      xss(nexcd+1+imu),7,0)
                                     xss(nexcd+1+nmu+imu)=sigfig(&
                                       xss(nexcd+1+nmu+imu)/sum,7,0)
                                     xss(nexcd+1+2*nmu+imu)=sigfig(&
