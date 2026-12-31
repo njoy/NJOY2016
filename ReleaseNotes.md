@@ -10,6 +10,7 @@ This update fixes the following issues:
   - ACER inadvertently divided the cosine grid by the pdf integral for MF6 LAW=1 LANG=11 or higher, that has been corrected. No ENDF/B-VIII.1 evaluations are impacted by this.
   - ACER did not properly triage secondary particle distributions for incident charged particle data and interpreted all secondary charged particle data as if it used LAW=5 (which is only used for elastic). This has been corrected. No ENDF/B-VIII.1 evaluations are impacted by this.
   - ACER now properly distinguishes between MF2 MT153 (internal NJOY probability table section) and MF3 MT153 (n,6n cross section).
+  - A number of changes to ERRORR to correct covariance processing: evaluations that provide cross terms in both the upper and lower diagonal no longer produce double counted cross terms, evaluations where MAT1 is equal to the evaluation's MAT number instead of zero are now processed, an issue with LB=4 was fixed (no evaluation uses this option to our knowledge) and a number of issues with SAMMY derivative calculations for MF32 processing using LRF=7 LCOMP=2 was fixed.
   - Small fixes: to the indices in the R-Matrix background array initialization, to print the converted resonance parameters when requested, and to correctly handle resonances in the second fission channel.
 
 ## [NJOY2016.80](https://github.com/njoy/NJOY2016/pull/418)
